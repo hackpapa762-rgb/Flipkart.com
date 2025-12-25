@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Big Billion Days Sale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f1f3f6;
+        }
+        
+        .fk-blue {
+            background-color: #2874f0;
+        }
+        
+        .fk-yellow {
+            background-color: #ff9f00;
+        }
+        
+        .fk-orange {
+            background-color: #fb641b;
+        }
+
+        .timer-box {
+            background: linear-gradient(45deg, #ff9f00, #fb641b);
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hide scrollbar for category list */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 pb-20">
+
+    <!-- Header -->
+    <header class="fk-blue text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4 py-2.5 flex items-center gap-4 max-w-6xl">
+            <!-- Logo -->
+            <div class="flex flex-col cursor-pointer" onclick="goHome()">
+                <div class="font-bold italic text-xl tracking-wide flex items-center">
+                    Flipkart
+                    <span class="text-yellow-400 not-italic text-2xl ml-0.5">.</span>
+                </div>
+                <div class="text-[11px] italic text-gray-200 hover:underline flex items-center">
+                    Explore <span class="text-yellow-400 font-bold mx-1">Plus</span>
+                    <i class="fas fa-plus text-yellow-400 text-[10px]"></i>
+                </div>
+            </div>
+
+            <!-- Search Bar (Desktop/Tablet) -->
+            <div class="hidden md:flex flex-grow relative">
+                <input type="text" placeholder="Search for products, brands and more" class="w-full py-2 px-4 rounded-sm text-black outline-none shadow-sm focus:ring-1 focus:ring-blue-400">
+                <button class="absolute right-0 top-0 h-full px-4 text-blue-600 font-bold bg-white rounded-r-sm">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <!-- Login -->
+            <button class="bg-white text-[#2874f0] font-bold px-8 py-1 rounded-sm hidden md:block hover:bg-gray-100">Login</button>
+
+            <!-- Nav Items -->
+            <div class="hidden md:flex items-center gap-6 font-semibold">
+                <div class="cursor-pointer">Become a Seller</div>
+                <div class="cursor-pointer flex items-center gap-1">More <i class="fas fa-chevron-down text-xs"></i></div>
+                <div class="cursor-pointer flex items-center gap-2">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                </div>
+            </div>
+            
+            <!-- Mobile Search Icon -->
+            <div class="md:hidden ml-auto">
+                 <i class="fas fa-search text-xl"></i>
+            </div>
+        </div>
+        
+        <!-- Mobile Search Bar (visible on mobile only) -->
+        <div class="md:hidden px-2 pb-2">
+             <div class="bg-white flex items-center rounded-sm overflow-hidden">
+                <i class="fas fa-search text-gray-500 pl-3"></i>
+                <input type="text" placeholder="Search for products" class="w-full py-2 px-3 text-black outline-none">
+             </div>
+        </div>
+    </header>
+
+    <!-- Content Container -->
+    <div id="app-content" class="container mx-auto max-w-6xl mt-2">
+        
+        <!-- Home Page: Product List -->
+        <div id="product-page">
+            <!-- Categories (CSS/Icons - No Images Needed) -->
+            <div class="bg-white shadow-sm p-3 mb-2 overflow-x-auto no-scrollbar flex items-center justify-between md:justify-around gap-4 text-xs font-bold text-gray-700 text-center">
+                <!-- Grocery -->
+                <div class="flex flex-col items-center min-w-[60px] cursor-pointer group">
+                    <div class="w-12 h-12 rounded-full bg-green-50 border border-green-100 flex items-center justify-center mb-1 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-shopping-basket text-green-600 text-xl"></i>
+                    </div>
+                    Grocery
+                </div>
+                <!-- Mobiles -->
+                <div class="flex flex-col items-center min-w-[60px] cursor-pointer group">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center mb-1 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-mobile-alt text-blue-600 text-xl"></i>
+                    </div>
+                    Mobiles
+                </div>
+                <!-- Electronics -->
+                <div class="flex flex-col items-center min-w-[60px] cursor-pointer group">
+                     <div class="w-12 h-12 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center mb-1 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-laptop text-gray-700 text-xl"></i>
+                    </div>
+                    Electronics
+                </div>
+                <!-- Fashion -->
+                <div class="flex flex-col items-center min-w-[60px] cursor-pointer group">
+                     <div class="w-12 h-12 rounded-full bg-pink-50 border border-pink-100 flex items-center justify-center mb-1 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-tshirt text-pink-600 text-xl"></i>
+                    </div>
+                    Fashion
+                </div>
+                <!-- Home -->
+                <div class="flex flex-col items-center min-w-[60px] cursor-pointer group">
+                     <div class="w-12 h-12 rounded-full bg-orange-50 border border-orange-100 flex items-center justify-center mb-1 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-couch text-orange-600 text-xl"></i>
+                    </div>
+                    Home
+                </div>
+            </div>
+
+            <!-- Sale Timer Banner -->
+            <div class="bg-white shadow-sm mb-2 relative overflow-hidden">
+                <!-- Banner Background -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#2874f0] via-[#1a62d6] to-[#2874f0]"></div>
+                
+                <!-- Confetti/Decor -->
+                <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20">
+                    <div class="absolute top-4 left-1/4 w-4 h-4 bg-yellow-400 rounded-full"></div>
+                    <div class="absolute bottom-10 right-1/4 w-6 h-6 bg-white rounded-full"></div>
+                    <div class="absolute top-1/2 left-10 w-2 h-2 bg-yellow-400 rounded-full"></div>
+                </div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between p-6 md:px-12 md:py-8 text-white min-h-[180px]">
+                    <!-- Left Side: Text -->
+                    <div class="text-center md:text-left mb-4 md:mb-0 z-20">
+                         <div class="inline-block bg-yellow-400 text-blue-900 text-[10px] md:text-xs font-black px-2 py-0.5 mb-2 rounded uppercase tracking-wider shadow-sm transform -rotate-2">Big Billion Days</div>
+                         <h2 class="text-4xl md:text-6xl font-black italic tracking-tighter drop-shadow-lg leading-tight">
+                            BIGGEST<br>
+                            <span class="text-yellow-400 text-5xl md:text-7xl">SALE</span>
+                         </h2>
+                         <p class="text-sm md:text-lg mt-2 font-medium opacity-90 tracking-wide">Prices never seen before!</p>
+                    </div>
+
+                    <!-- Right Side: Timer & Offer -->
+                    <div class="flex flex-col items-center z-20">
+                        <div class="bg-white text-blue-600 rounded-md p-2 md:p-3 shadow-xl mb-3 border-b-4 border-yellow-400 w-full max-w-[200px] text-center">
+                            <div class="text-[10px] font-bold uppercase text-gray-400 mb-1">Offer Ends In</div>
+                            <div class="text-2xl md:text-3xl font-mono font-bold flex items-center justify-center gap-2">
+                                <i class="fas fa-clock text-lg animate-spin-slow"></i>
+                                <span id="timer" class="tracking-widest">10:00</span>
+                            </div>
+                        </div>
+                        <div class="bg-[#fb641b] text-white font-black text-lg md:text-2xl px-6 py-2 shadow-lg border-2 border-dashed border-yellow-200 transform rotate-1 hover:rotate-0 transition-transform cursor-pointer">
+                            FLAT 98% OFF
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Image Effect (CSS Shapes) -->
+                     <div class="absolute right-0 bottom-0 opacity-10 md:opacity-20 transform translate-x-10 translate-y-10">
+                        <i class="fas fa-shopping-cart text-9xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="bg-white p-2 md:p-4 shadow-sm">
+                <h2 class="text-xl font-bold mb-4 border-b pb-2">Deal of the Day</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-4" id="product-grid">
+                    <!-- Products will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Address Page (Initially Hidden) -->
+        <div id="address-page" class="hidden">
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="md:w-2/3">
+                    <div class="bg-blue-50 p-4 shadow-sm border border-blue-200">
+                        <div class="flex items-start mb-4">
+                            <span class="bg-blue-600 text-white px-2 py-0.5 text-xs rounded">1</span>
+                            <div class="ml-3 w-full">
+                                <h3 class="font-semibold text-blue-600 uppercase mb-4">Delivery Address</h3>
+                                <form id="address-form" onsubmit="event.preventDefault(); goToPayment();">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                        <input type="text" required placeholder="Name" class="border p-2 rounded-sm focus:border-blue-500 outline-none w-full">
+                                        <input type="tel" required placeholder="10-digit mobile number" class="border p-2 rounded-sm focus:border-blue-500 outline-none w-full">
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                        <input type="text" required placeholder="Pincode" class="border p-2 rounded-sm focus:border-blue-500 outline-none w-full">
+                                        <input type="text" required placeholder="Locality" class="border p-2 rounded-sm focus:border-blue-500 outline-none w-full">
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea required placeholder="Address (Area and Street)" class="border p-2 rounded-sm focus:border-blue-500 outline-none w-full h-20"></textarea>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                                        <input type="text" required placeholder="City/District/Town" class="border p-2 rounded-sm focus:border-blue-500 outline-none w-full">
+                                        <select class="border p-2 rounded-sm focus:border-blue-500 outline-none w-full bg-white">
+                                            <option>Select State</option>
+                                            <option>Andhra Pradesh</option>
+                                            <option>Bihar</option>
+                                            <option>Delhi</option>
+                                            <option>Karnataka</option>
+                                            <option>Maharashtra</option>
+                                            <option>Uttar Pradesh</option>
+                                            <option>West Bengal</option>
+                                            <!-- Add more as needed -->
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="text-gray-600 text-sm mb-2 block">Address Type</label>
+                                        <div class="flex gap-4">
+                                            <label class="flex items-center gap-2 cursor-pointer">
+                                                <input type="radio" name="type" checked> <span class="text-sm">Home (All day delivery)</span>
+                                            </label>
+                                            <label class="flex items-center gap-2 cursor-pointer">
+                                                <input type="radio" name="type"> <span class="text-sm">Work (Delivery between 10 AM - 5 PM)</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="bg-[#fb641b] text-white font-bold py-3 px-6 rounded-sm uppercase w-full md:w-auto shadow hover:shadow-lg">Save and Deliver Here</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Details Sidebar -->
+                <div class="md:w-1/3">
+                    <div class="bg-white p-4 shadow-sm sticky top-20">
+                        <h3 class="text-gray-500 font-bold border-b pb-3 mb-3 uppercase">Price Details</h3>
+                        <div class="flex justify-between mb-3">
+                            <div>Price (1 item)</div>
+                            <div>₹99,999</div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div>Discount</div>
+                            <div class="text-green-600">- ₹99,400</div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div>Delivery Charges</div>
+                            <div class="text-green-600">FREE</div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div>Secure Packaging Fee</div>
+                            <div>₹100</div>
+                        </div>
+                        <div class="border-t border-dashed my-3"></div>
+                        <div class="flex justify-between font-bold text-lg mb-3">
+                            <div>Total Amount</div>
+                            <div>₹599</div>
+                        </div>
+                        <div class="border-t border-dashed my-3"></div>
+                        <div class="text-green-600 font-medium text-sm">You will save ₹99,400 on this order</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Page (Initially Hidden) -->
+        <div id="payment-page" class="hidden">
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="md:w-2/3">
+                    <div class="bg-white p-4 shadow-sm mb-4">
+                        <h3 class="font-semibold text-gray-700 uppercase">Payment Options</h3>
+                    </div>
+
+                    <div class="bg-white shadow-sm">
+                        <!-- UPI Options -->
+                        <div class="border-b">
+                            <div class="p-4 bg-blue-50 border-l-4 border-blue-600">
+                                <h4 class="font-bold text-gray-700 mb-4">Recommended Payment Methods</h4>
+                                
+                                <div class="grid grid-cols-1 gap-4">
+                                    <!-- PhonePe -->
+                                    <div onclick="selectPayment('phonepe')" class="payment-option border rounded-md p-3 flex items-center gap-4 cursor-pointer hover:bg-white transition" id="opt-phonepe">
+                                        <div class="w-6 h-6 rounded-full border border-gray-400 flex items-center justify-center">
+                                            <div class="w-3 h-3 rounded-full bg-blue-600 hidden check-circle"></div>
+                                        </div>
+                                        <img src="https://img.icons8.com/color/48/phone-pe.png" class="w-8 h-8" alt="PhonePe">
+                                        <span class="font-semibold">PhonePe</span>
+                                    </div>
+
+                                    <!-- Google Pay -->
+                                    <div onclick="selectPayment('gpay')" class="payment-option border rounded-md p-3 flex items-center gap-4 cursor-pointer hover:bg-white transition" id="opt-gpay">
+                                        <div class="w-6 h-6 rounded-full border border-gray-400 flex items-center justify-center">
+                                            <div class="w-3 h-3 rounded-full bg-blue-600 hidden check-circle"></div>
+                                        </div>
+                                        <img src="https://img.icons8.com/color/48/google-pay-india.png" class="w-8 h-8" alt="GPay">
+                                        <span class="font-semibold">Google Pay</span>
+                                    </div>
+
+                                    <!-- Paytm -->
+                                    <div onclick="selectPayment('paytm')" class="payment-option border rounded-md p-3 flex items-center gap-4 cursor-pointer hover:bg-white transition" id="opt-paytm">
+                                        <div class="w-6 h-6 rounded-full border border-gray-400 flex items-center justify-center">
+                                            <div class="w-3 h-3 rounded-full bg-blue-600 hidden check-circle"></div>
+                                        </div>
+                                        <img src="https://img.icons8.com/color/48/paytm.png" class="w-8 h-8" alt="Paytm">
+                                        <span class="font-semibold">Paytm</span>
+                                    </div>
+                                    
+                                     <!-- Other UPI -->
+                                    <div onclick="selectPayment('upi')" class="payment-option border rounded-md p-3 flex items-center gap-4 cursor-pointer hover:bg-white transition" id="opt-upi">
+                                        <div class="w-6 h-6 rounded-full border border-gray-400 flex items-center justify-center">
+                                            <div class="w-3 h-3 rounded-full bg-blue-600 hidden check-circle"></div>
+                                        </div>
+                                        <img src="https://img.icons8.com/color/48/bhim.png" class="w-8 h-8" alt="UPI">
+                                        <span class="font-semibold">Other UPI Apps</span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6" id="payment-footer">
+                                     <button class="bg-[#fb641b] text-white font-bold py-3 px-8 w-full rounded-sm shadow hover:shadow-lg uppercase text-lg" onclick="processPayment()">
+                                        Pay ₹599
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Disabled Options -->
+                        <div class="p-4 flex items-center gap-3 border-b opacity-50 bg-gray-50">
+                            <input type="radio" disabled class="w-4 h-4">
+                            <label class="font-medium text-gray-500">Wallets</label>
+                        </div>
+                        <div class="p-4 flex items-center gap-3 border-b opacity-50 bg-gray-50">
+                            <input type="radio" disabled class="w-4 h-4">
+                            <label class="font-medium text-gray-500">Credit / Debit / ATM Card</label>
+                        </div>
+                        <div class="p-4 flex items-center gap-3 border-b opacity-50 bg-gray-50">
+                            <input type="radio" disabled class="w-4 h-4">
+                            <label class="font-medium text-gray-500">Net Banking</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Details Sidebar (Payment Page) -->
+                <div class="md:w-1/3">
+                    <div class="bg-white p-4 shadow-sm">
+                        <h3 class="text-gray-500 font-bold border-b pb-3 mb-3 uppercase">Price Details</h3>
+                        <div class="flex justify-between mb-3">
+                            <div>Price (1 item)</div>
+                            <div>₹99,999</div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div>Discount</div>
+                            <div class="text-green-600">- ₹99,400</div>
+                        </div>
+                        <div class="flex justify-between mb-3">
+                            <div>Delivery Charges</div>
+                            <div class="text-green-600">FREE</div>
+                        </div>
+                         <div class="flex justify-between mb-3">
+                            <div>Secure Packaging Fee</div>
+                            <div>₹100</div>
+                        </div>
+                        <div class="border-t border-dashed my-3"></div>
+                        <div class="flex justify-between font-bold text-lg mb-3">
+                            <div>Total Amount</div>
+                            <div>₹599</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex items-center gap-2 text-xs text-gray-500">
+                        <i class="fas fa-shield-alt text-2xl text-gray-400"></i>
+                        Safe and Secure Payments. Easy returns. 100% Authentic products.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#172337] text-white mt-10 py-10 px-4 text-xs md:text-sm">
+        <div class="container mx-auto max-w-6xl grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+                <h6 class="text-gray-400 mb-2 uppercase">About</h6>
+                <ul class="space-y-1">
+                    <li>Contact Us</li>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                    <li>Flipkart Stories</li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="text-gray-400 mb-2 uppercase">Help</h6>
+                <ul class="space-y-1">
+                    <li>Payments</li>
+                    <li>Shipping</li>
+                    <li>Cancellation & Returns</li>
+                    <li>FAQ</li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="text-gray-400 mb-2 uppercase">Policy</h6>
+                <ul class="space-y-1">
+                    <li>Return Policy</li>
+                    <li>Terms of Use</li>
+                    <li>Security</li>
+                    <li>Privacy</li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="text-gray-400 mb-2 uppercase">Social</h6>
+                <ul class="space-y-1">
+                    <li>Facebook</li>
+                    <li>Twitter</li>
+                    <li>YouTube</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-600 mt-8 pt-6 text-center">
+             © 2007-2025 Flipkart.com
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            { name: "Bluetooth Speaker", img: "speaker.png", originalPrice: 2999 },
+            { name: "Samsung Galaxy S24 Ultra", img: "s24.png", originalPrice: 129999 },
+            { name: "Samsung Galaxy S25 Ultra", img: "s25.png", originalPrice: 149999 },
+            { name: "iPhone 15", img: "ip15.png", originalPrice: 79900 },
+            { name: "iPhone 17", img: "ip17.png", originalPrice: 159900 },
+            { name: "iPhone 16", img: "ip16.png", originalPrice: 129900 },
+            { name: "iPhone 14", img: "ip14.png", originalPrice: 69900 },
+            { name: "iPhone 13", img: "ip13.png", originalPrice: 59900 },
+            { name: "Apple Watch", img: "awatch.png", originalPrice: 45900 },
+            { name: "Samsung Watch", img: "swatch.png", originalPrice: 35900 },
+            { name: "Firebolt Watch", img: "fwatch.png", originalPrice: 9999 },
+            { name: "Neckband", img: "neck.png", originalPrice: 1999 },
+            { name: "Apple Earbuds", img: "airpods.png", originalPrice: 24900 },
+            { name: "Boat Earbuds", img: "boat.png", originalPrice: 2999 }
+        ];
+
+        // Render Products
+        const productGrid = document.getElementById('product-grid');
+        products.forEach(product => {
+            const div = document.createElement('div');
+            div.className = "bg-white border hover:shadow-lg transition-shadow p-3 flex flex-col justify-between cursor-pointer";
+            div.innerHTML = `
+                <div class="relative mb-2 flex justify-center h-40">
+                    <img src="${product.img}" alt="${product.name}" class="object-contain h-full max-w-full">
+                    <div class="absolute top-0 right-0 bg-gray-100 rounded-full p-1 w-8 h-8 flex items-center justify-center text-gray-400">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium hover:text-blue-600 mb-1 truncate" title="${product.name}">${product.name}</h3>
+                    <div class="flex items-center gap-2 mb-1">
+                         <span class="bg-green-600 text-white text-[10px] px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                            4.5 <i class="fas fa-star text-[8px]"></i>
+                         </span>
+                         <span class="text-gray-500 text-xs">(12,453)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg font-bold">₹499</span>
+                        <span class="text-gray-500 line-through text-xs">₹${product.originalPrice.toLocaleString()}</span>
+                        <span class="text-green-600 text-xs font-bold">98% off</span>
+                    </div>
+                    <div class="text-[10px] text-gray-500 mb-2">Free delivery</div>
+                    <button onclick="buyNow('${product.name}')" class="w-full bg-[#ff9f00] text-white font-bold py-2 rounded-sm text-sm hover:bg-orange-500">BUY NOW</button>
+                </div>
+            `;
+            productGrid.appendChild(div);
+        });
+
+        // Navigation Functions
+        function buyNow(itemName) {
+            document.getElementById('product-page').classList.add('hidden');
+            document.getElementById('address-page').classList.remove('hidden');
+            document.getElementById('payment-page').classList.add('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function goToPayment() {
+            document.getElementById('product-page').classList.add('hidden');
+            document.getElementById('address-page').classList.add('hidden');
+            document.getElementById('payment-page').classList.remove('hidden');
+            window.scrollTo(0,0);
+            selectPayment('phonepe'); // Default selection
+        }
+
+        function goHome() {
+            document.getElementById('product-page').classList.remove('hidden');
+            document.getElementById('address-page').classList.add('hidden');
+            document.getElementById('payment-page').classList.add('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // Payment Logic
+        let selectedApp = 'upi';
+        
+        function selectPayment(app) {
+            selectedApp = app;
+            
+            // Reset styles
+            document.querySelectorAll('.payment-option').forEach(el => {
+                el.classList.remove('bg-blue-50', 'border-blue-500');
+                el.classList.add('border-gray-200');
+                el.querySelector('.check-circle').classList.add('hidden');
+            });
+            
+            // Set active style
+            const active = document.getElementById('opt-' + app);
+            if (active) {
+                active.classList.add('bg-blue-50', 'border-blue-500');
+                active.classList.remove('border-gray-200');
+                active.querySelector('.check-circle').classList.remove('hidden');
+            }
+        }
+
+        function processPayment() {
+            const upiId = "6204421301-2@ybl";
+            const name = "Flipkart Seller";
+            const amount = "599.00";
+            const currency = "INR";
+            
+            let url = "";
+            
+            // Base params
+            const params = `?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=${currency}`;
+            
+            switch(selectedApp) {
+                case 'phonepe':
+                    // Try PhonePe specific scheme
+                    url = `phonepe://pay${params}`; 
+                    break;
+                case 'gpay':
+                    // Try Google Pay specific scheme
+                    url = `tez://upi/pay${params}`;
+                    break;
+                case 'paytm':
+                    // Try Paytm specific scheme
+                    url = `paytmmp://pay${params}`;
+                    break;
+                default:
+                    // Generic UPI
+                    url = `upi://pay${params}`;
+            }
+
+            // Fallback for web: Just redirect to the URL. If the app is installed, it should open.
+            // If not, it might do nothing or show an error, but that's standard behavior.
+            window.location.href = url;
+            
+            // Fallback to generic UPI if specific fails (difficult to detect in JS without complex timeout hacks)
+            // For this simple demo, we assume the specific link works or the user tries another.
+            
+            setTimeout(() => {
+                // If nothing happened after 2 seconds (likely app not opened), try generic
+                if(selectedApp !== 'upi') {
+                     window.location.href = `upi://pay${params}`;
+                }
+            }, 2000);
+        }
+
+        // Timer Logic
+        let time = 600; // 10 minutes in seconds
+        const timerElement = document.getElementById('timer');
+        
+        setInterval(() => {
+            if (time > 0) {
+                time--;
+                const minutes = Math.floor(time / 60);
+                const seconds = time % 60;
+                timerElement.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            } else {
+                timerElement.innerText = "00:00";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
